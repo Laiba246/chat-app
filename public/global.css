@@ -1,0 +1,295 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  padding: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+  background: #17131f;
+  color: #f4eff8;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* Navigation */
+
+nav {
+  background: #211b2b;
+  border: 1px solid #393044;
+  border-radius: 18px;
+  padding: 22px 26px;
+  position: sticky;
+  top: 12px;
+  z-index: 10;
+  margin-bottom: 28px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+}
+
+nav h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 25px;
+  color: #e3d5f5;
+  letter-spacing: -0.8px;
+}
+
+/* Chat area */
+
+.chats {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding: 20px 0 35px;
+  min-height: 55vh;
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* User message */
+
+.chat .user {
+  background: #514265;
+  color: #fffaff;
+  margin-left: auto;
+  border: 1px solid #6c5887;
+  border-radius: 18px 18px 4px 18px;
+  width: fit-content;
+  max-width: 80%;
+  padding: 14px 18px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* AI response */
+
+.chat .ai {
+  background: #241f2d;
+  color: #f1eaf7;
+  margin-right: auto;
+  border: 1px solid #3a3245;
+  border-radius: 18px 18px 18px 4px;
+  width: 100%;
+  padding: 22px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* Empty chat message */
+
+.chats h3 {
+  min-height: 45vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #b8a9c9;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Prompt form */
+
+.prompt-box {
+  background: #241f2d;
+  border: 1px solid #514265;
+  position: sticky;
+  bottom: 12px;
+  border-radius: 18px;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  z-index: 10;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+.prompt-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px 16px;
+  border-radius: 12px;
+  border: 1px solid #42374f;
+  outline: none;
+  background: #17131f;
+  color: #f4eff8;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+}
+
+.prompt-box input::placeholder {
+  color: #93869f;
+}
+
+.prompt-box input:focus {
+  border-color: #a88acb;
+}
+
+.prompt-box button {
+  padding: 15px 24px;
+  background: #a88acb;
+  color: #211829;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.prompt-box button:hover {
+  background: #c2a9df;
+  transform: translateY(-1px);
+}
+
+/* Model selector - used when we add the dropdown */
+
+.prompt-box select {
+  padding: 14px 10px;
+  background: #332a3e;
+  color: #f4eff8;
+  border: 1px solid #514265;
+  border-radius: 12px;
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+}
+
+/* Responsive layout */
+
+@media (max-width: 650px) {
+  body {
+    padding: 12px;
+  }
+
+  nav {
+    padding: 18px;
+  }
+
+  nav h2 {
+    font-size: 21px;
+  }
+
+  .chat .user {
+    max-width: 90%;
+  }
+
+  .chat .ai {
+    padding: 16px;
+  }
+
+  .prompt-box {
+    flex-wrap: wrap;
+  }
+
+  .prompt-box input {
+    width: 100%;
+    flex-basis: 100%;
+  }
+
+  .prompt-box select {
+    flex: 1;
+  }
+
+  .prompt-box button {
+    flex: 1;
+  }
+}
+
+/* Branding */
+
+nav .tagline {
+  margin-top: 5px;
+  color: #c5afd9;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+}
+
+nav .description {
+  margin-top: 12px;
+  color: #9e91aa;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* Welcome screen */
+
+.welcome {
+  min-height: 45vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+}
+
+.welcome h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(28px, 5vw, 42px);
+  color: #e3d5f5;
+  margin-bottom: 14px;
+}
+
+.welcome p {
+  max-width: 520px;
+  color: #b8a9c9;
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+/* Individual conversation delete button */
+
+.chat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.chat-top .user {
+    flex: 1;
+    min-width: 0;
+}
+
+.delete-form {
+    margin: 0;
+}
+
+.delete-button {
+    background: transparent;
+    color: #c6a6d9;
+    border: 1px solid #8c729d;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.delete-button:hover {
+    background: #8c729d;
+    color: #ffffff;
+}
+
+@media (max-width: 600px) {
+    .chat-top {
+        align-items: flex-start;
+    }
+
+    .delete-button {
+        padding: 6px 9px;
+    }
+}
